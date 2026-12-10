@@ -336,11 +336,11 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 .wf-here .row-btns{margin-top:var(--sp-12);align-items:center}
 /* Favorites: Clinicians / Locations */
 .fav-seg{background:var(--c-surface);box-shadow:0 0 0 1px var(--c-border)}
-.segm.fav-seg>label>span{display:flex;align-items:center;justify-content:center;gap:var(--sp-4)}
-.fav-seg .seg-n{margin:0;min-width:20px;height:20px;padding-inline:6px;border-radius:var(--r-full);background:var(--c-tint);color:var(--c-blue);font-size:var(--fs-12);line-height:20px;display:inline-grid;place-items:center}
-.fav-seg input:checked+span .seg-n{background:#FFFFFF;color:#004278}
+.segm.fav-seg>label>span,.segm.loc-seg>label>span{display:flex;align-items:center;justify-content:center;gap:var(--sp-4)}
+:is(.fav-seg,.loc-seg) .seg-n{margin:0;min-width:20px;height:20px;padding-inline:6px;border-radius:var(--r-full);background:var(--c-tint);color:var(--c-blue);font-size:var(--fs-12);line-height:20px;display:inline-grid;place-items:center}
+:is(.fav-seg,.loc-seg) input:checked+span .seg-n{background:#FFFFFF;color:#004278}
 .wf-go .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--sp-4)}
-.fav-seg .seg-n{font-weight:700;font-variant-numeric:tabular-nums;margin-inline-start:var(--sp-4)}
+:is(.fav-seg,.loc-seg) .seg-n{font-weight:700;font-variant-numeric:tabular-nums;margin-inline-start:var(--sp-4)}
 .fav-loc{color:var(--c-blue);flex:none}
 .fav-loc[aria-pressed="true"]{color:var(--c-magenta)}
 .row-wrap .fav-loc{color:var(--c-blue)}
@@ -447,7 +447,8 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 .me-next .row-btns{align-items:center}
 .tile.has-b .tl{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tile-b{font-size:var(--fs-12);line-height:var(--lh-12);font-weight:600;color:var(--c-magenta)}
-.me-plan{overflow:hidden;display:flex;flex-direction:column;gap:var(--sp-16);padding-bottom:var(--sp-16)}
+.me-plan{overflow:hidden;display:flex;flex-direction:column;gap:var(--sp-16);padding-block:var(--sp-16)}
+.me-plan-t{font-size:var(--fs-18);line-height:var(--lh-18);font-weight:700;color:var(--c-text)}
 .me-plan-head{background:var(--c-brand);color:var(--c-on-blue);padding:var(--sp-16);display:flex;flex-direction:column;gap:var(--sp-4)}
 .me-plan-head .eyebrow{color:var(--c-on-blue-2)}
 .me-plan-head h2{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:700}
@@ -543,8 +544,8 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 
 .campaign{background:var(--c-brand);color:var(--c-on-blue);border-radius:var(--r-16);padding:var(--sp-24) var(--sp-16);display:flex;flex-direction:column;gap:var(--sp-16);position:relative;overflow:hidden}
 .campaign .eyebrow{color:var(--c-on-blue-2)}
-.campaign>.eyebrow+h2,.campaign>h2+p{margin-top:calc(var(--sp-12) * -1)}
-.campaign h2{font-size:var(--fs-24);line-height:var(--lh-24);font-weight:700;max-width:75%;text-wrap:balance}
+.campaign>.eyebrow+h2,.campaign>h2+p,.campaign>.eyebrow+h3,.campaign>h3+p{margin-top:calc(var(--sp-12) * -1)}
+.campaign :is(h2,h3){font-size:var(--fs-24);line-height:var(--lh-24);font-weight:700;max-width:75%;text-wrap:balance}
 .campaign p{color:var(--c-on-blue-2);max-width:80%}
 .campaign .btn{align-self:flex-start}
 .campaign .btn:focus-visible{outline-color:var(--c-on-blue)}
@@ -630,6 +631,9 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 .mychart h2{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:700;color:var(--c-on-blue);letter-spacing:-.01em}
 .mychart p{font-size:var(--fs-16);line-height:var(--lh-16);color:var(--c-on-blue-2)}
 .mc-btns{display:flex;flex-wrap:wrap;gap:var(--sp-12)}
+.mc-hand{display:flex;flex-direction:column;gap:var(--sp-12)}
+.mc-hand p{font-size:var(--fs-16);line-height:var(--lh-16);color:var(--c-on-blue-2)}
+.mc-hand .mc-b{align-self:stretch;margin-top:var(--sp-4)}
 .mc-b{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-8);padding-inline:var(--sp-24);border-radius:var(--r-full);border:0;font:inherit;font-size:var(--fs-16);font-weight:600;cursor:pointer;transition:background var(--dur-fast) var(--ease-std),transform var(--dur-fast) var(--ease-std)}
 .mc-solid{background:#FFFFFF;color:var(--c-brand);padding-left:var(--sp-16)}
 .mc-solid:hover{background:var(--c-on-blue-2)}
@@ -1058,7 +1062,7 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 .cp-core{transform:scaleX(-1);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(255,255,255,.10));box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),0 6px 18px rgba(0,20,40,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cp-core svg.cp-ic{width:30px;height:30px;color:#FFFFFF;animation:cpRock 3.2s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes cpRock{0%,100%{transform:rotate(0deg) translateY(0)}25%{transform:rotate(-10deg) translateY(-2px)}50%{transform:rotate(0deg) translateY(0)}75%{transform:rotate(8deg) translateY(-1px)}}
-.campaign.cp h2{font-size:var(--fs-24);line-height:var(--lh-24);max-width:calc(100% - 76px)}
+.campaign.cp :is(h2,h3){font-size:var(--fs-24);line-height:var(--lh-24);max-width:calc(100% - 76px)}
 .campaign.cp .eyebrow{color:#FFFFFF;letter-spacing:.08em;padding-top:var(--sp-8)}
 .campaign.cp p{color:var(--c-on-blue-2);max-width:none}
 .cp-cta{border-radius:var(--r-full);padding-inline:var(--sp-24) var(--sp-16);gap:var(--sp-8);box-shadow:0 6px 16px rgba(0,20,40,.24);color:var(--c-brand)}
@@ -1077,6 +1081,16 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 @keyframes cpCta{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
 .cp-core::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);pointer-events:none}
 .cp-core{position:relative}
+/* Several campaigns: one banner per page, the next one peeks in */
+.cp-track{list-style:none;margin-block:0;align-items:stretch}
+.cp-slide{flex:0 0 calc(100% - 24px);scroll-snap-align:start;display:flex}
+.cp-slide>.campaign{flex:1;justify-content:flex-start}
+.cp-slide>.campaign .cp-cta{margin-top:auto}
+.cp-dots{margin-top:var(--sp-12)}
+.campaign.cp.cp-purple{background:linear-gradient(140deg,#7A4BB5 0%,#5B2E91 46%,#33175A 100%)}
+.campaign.cp.cp-purple .cp-cta{color:#4A2378}
+.campaign.cp.cp-teal{background:linear-gradient(140deg,#00838C 0%,#006470 46%,#00393F 100%)}
+.campaign.cp.cp-teal .cp-cta{color:#00525B}
 .screen.rm .cp-glow,.screen.rm .cp-ring,.screen.rm .cp-ic,.screen.rm .cp-sheen,.screen.rm .cp-cta::after{animation:none}
 .screen.rm .cp-sheen{display:none}
 @media (prefers-reduced-motion:reduce){.cp-glow,.cp-ring,.cp-ic,.cp-sheen,.cp-cta::after{animation:none}.cp-sheen{display:none}}
@@ -1235,11 +1249,20 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 .n3-btns{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-12)}
 
 /* Home at a facility: the live 3D map is the first fold */
-.geo-hero{position:relative;height:460px;background:#DCE4EC;overflow:hidden;border-radius:0 0 var(--r-24) var(--r-24)}
+.geo-hero{position:relative;height:460px;background:#E3EAF1;overflow:hidden;border-radius:0 0 var(--r-24) var(--r-24)}
 .alerts:has(+.geo-hero){padding-bottom:var(--sp-16);border-radius:0 0 var(--r-24) var(--r-24);position:relative;z-index:1;margin-bottom:calc(var(--sp-24) * -1)}
 .alerts+.geo-hero{padding-top:var(--sp-24)}
 .alerts+.geo-hero .gh-top,.alerts+.geo-hero .gh-side{top:calc(var(--sp-24) + var(--sp-16))}
 .gh-chip>span{min-width:0}
+.gh-top-v{right:76px}
+.gh-visit{display:flex;flex-direction:column;gap:2px;padding:var(--sp-12) var(--sp-16);border-radius:var(--r-16);background:var(--c-brand);color:var(--c-on-blue);box-shadow:0 8px 24px rgba(0,20,40,.24)}
+.gv-here{display:flex;align-items:center;gap:var(--sp-8)}
+.gv-here .gh-live{width:8px;height:8px}
+.gh-visit .eyebrow{color:var(--c-on-blue-2)}
+.gh-visit h2{font-size:var(--fs-18);line-height:var(--lh-18);font-weight:700;text-wrap:balance}
+.gv-visit{display:flex;flex-direction:column;gap:2px;margin-top:var(--sp-8);padding-top:var(--sp-8);border-top:1px solid rgba(255,255,255,.22)}
+.gv-visit b{font-size:var(--fs-14);line-height:var(--lh-14);font-weight:600;text-wrap:balance}
+.gv-visit span{font-size:var(--fs-12);line-height:var(--lh-12);color:var(--c-on-blue-2)}
 .gh-chip h2{text-wrap:balance}
 .screen.dark .geo-hero{background:#0B141D}
 .geo-hero .m3-box{position:absolute;inset:0;height:auto}
@@ -1261,6 +1284,9 @@ mark{background:var(--c-pastel);color:inherit;border-radius:2px}
 .view:has(.n3){overflow:hidden}
 .view:has(.n3)::after{display:none}
 .n3{position:absolute;inset:0 0 calc(var(--tabbar-h) - var(--sp-8)) 0;display:block}
+/* While navigating, the tab bar steps aside and the directions card sits above the home indicator */
+.screen.no-tabs .tabbar{visibility:hidden;opacity:0;transform:translateY(24px);pointer-events:none}
+.screen.no-tabs .n3{inset:0 0 calc(var(--sp-24) + env(safe-area-inset-bottom,0px)) 0}
 .n3 .n3-map{position:absolute;inset:0;border-radius:0;box-shadow:none}
 .n3 .m3-box.tall{position:absolute;inset:0;height:auto}
 .n3 .n3-banner{position:absolute;left:var(--sp-12);right:var(--sp-12);top:var(--sp-12);z-index:2;box-shadow:0 6px 20px rgba(0,20,40,.24)}
@@ -1469,12 +1495,16 @@ const CITIES=[["Dallas",0,0],["Richardson",2,12],["Plano",4,18],["Frisco",-2,26]
 const GPS={label:"Your location",sub:"Oak Lawn, Dallas",x:1,y:-1};
 const nearTxt=()=>S.loc?(S.loc.kind==="gps"?"near you":`near ${S.loc.label}`):"";
 const LOCS={
- L1:{n:"Lakeview Primary Care",a:"4100 Sample Parkway, Suite 200, Dallas, TX",ph:"214-555-0130",x:1,y:1,city:"Dallas"},
- L2:{n:"Northgate Heart and Skin Clinic",a:"2200 Example Road, Floor 3, Dallas, TX",ph:"214-555-0144",x:3,y:5,city:"Dallas"},
- L3:{n:"Riverside Sports Medicine",a:"900 Placeholder Avenue, Frisco, TX",ph:"214-555-0152",x:-2,y:25,city:"Frisco"},
- L4:{n:"Westbrook Specialty Center",a:"1500 Demo Boulevard, Fort Worth, TX",ph:"817-555-0166",x:-30,y:-3,city:"Fort Worth"},
- L5:{n:"Cedar Hill Family Clinic",a:"300 Sample Lane, Richardson, TX",ph:"972-555-0178",x:2,y:13,city:"Richardson"},
- L6:{n:"Lakeview University Hospital",a:"5000 Sample Parkway, Dallas, TX",ph:"214-555-0100",x:1.5,y:2,city:"Dallas"}
+ L1:{n:"Lakeview Primary Care",a:"4100 Sample Parkway, Suite 200, Dallas, TX",ph:"214-555-0130",x:1,y:1,city:"Dallas",t:"c"},
+ L2:{n:"Northgate Heart and Skin Clinic",a:"2200 Example Road, Floor 3, Dallas, TX",ph:"214-555-0144",x:3,y:5,city:"Dallas",t:"c"},
+ L3:{n:"Riverside Sports Medicine",a:"900 Placeholder Avenue, Frisco, TX",ph:"214-555-0152",x:-2,y:25,city:"Frisco",t:"c"},
+ L4:{n:"Westbrook Specialty Center",a:"1500 Demo Boulevard, Fort Worth, TX",ph:"817-555-0166",x:-30,y:-3,city:"Fort Worth",t:"b"},
+ L5:{n:"Cedar Hill Family Clinic",a:"300 Sample Lane, Richardson, TX",ph:"972-555-0178",x:2,y:13,city:"Richardson",t:"c"},
+ L6:{n:"Lakeview University Hospital",a:"5000 Sample Parkway, Dallas, TX",ph:"214-555-0100",x:1.5,y:2,city:"Dallas",t:"h"},
+ L7:{n:"Lakeview Pavilion",a:"5100 Sample Parkway, Dallas, TX",ph:"214-555-0110",x:1.6,y:2.2,city:"Dallas",t:"b"},
+ L8:{n:"Northgate Medical Center",a:"2400 Example Road, Dallas, TX",ph:"214-555-0190",x:3.2,y:5.3,city:"Dallas",t:"h"},
+ L9:{n:"Riverside Children’s Hospital",a:"950 Placeholder Avenue, Frisco, TX",ph:"214-555-0195",x:-1.8,y:25.4,city:"Frisco",t:"h"},
+ L10:{n:"Northgate Outpatient Building",a:"2300 Example Road, Dallas, TX",ph:"214-555-0148",x:3.1,y:5.1,city:"Dallas",t:"b"}
 };
 Object.entries(LOCS).forEach(([k,l])=>l.id=k);
 const HOSPS=["Lakeview University Hospital","Northgate Medical Center","Riverside Children’s Hospital"];
@@ -1709,7 +1739,7 @@ const osRM=window.matchMedia("(prefers-reduced-motion: reduce)");
 const MODS={
  tiles:{name:"Quick links",meta:"Six tiles · Wayfinding and locations, then four MyChart tasks"},
  featured:{name:"MedBlog",meta:"Carousel · three stories"},
- campaign:{name:"Campaign banner · Flu shots",meta:"Live Oct. 1 – Nov. 30"},
+ campaign:{name:"Campaign banners · Flu shots, heart health, screenings",meta:"Live Oct. 1 – Dec. 31"},
  resources:{name:"Services and resources",meta:"Video visits and patient resources"},
  mychart:{name:"MyChart sign-in card",meta:"Guest only"},
  announcements:{name:"Announcements",meta:"Newest first"},
@@ -1717,7 +1747,7 @@ const MODS={
 };
 const S={
   alerts:1,fw:390,ts:1,rm:osRM.matches,playing:!osRM.matches,
-  tab:"home",stacks:{home:[{v:"home"}],find:[{v:"find"}],saved:[{v:"saved"}],mychart:[{v:"mychart"}]},wf:"none",favSeg:"providers",
+  tab:"home",stacks:{home:[{v:"home"}],find:[{v:"find"}],saved:[{v:"saved"}],mychart:[{v:"mychart"}]},wf:"none",favSeg:"providers",locSeg:"c",
   perm:"ask",osAnswer:null,loc:null,data:"live",
   q:"",pq:null,filters:blankFilters(),sort:"relevance",loading:false,
   saved:store.get("saved",[]),savedLocs:store.get("saved-locs",[]),recent:store.get("recent",[]),
@@ -1779,7 +1809,7 @@ function heroMe(low){
 function visitPlan(){const a=APPTS[0],r=ROOMS[a.room],p=PBY[a.prov];
   const step=(st,t,s)=>`<li class="pl-${st}"><span class="pl-ic" aria-hidden="true">${st==="done"?icf("check_circle",20):st==="now"?ic("radio_button_unchecked",20):ic("radio_button_unchecked",20)}</span><span class="rt"><b>${t}</b>${s?`<span>${s}</span>`:""}</span></li>`;
   return `<section class="mod rise" style="--i:0" aria-labelledby="h-plan"><div class="card me-plan">
-    <div class="me-plan-head on-blue"><span class="eyebrow">You’re here for your ${a.time} visit</span><h2 id="h-plan">${a.dept}, ${r?`Suite ${r.suite}, Floor 2`:a.where}</h2><p>${esc(name(p))} · Arrive by ${a.arrive} · about ${walkMin(r)} min walk</p></div>
+    <h2 class="me-plan-t pad-x" id="h-plan">Your next steps</h2>
     <ol class="me-steps">${step("done","Checked in online","eCheck-in finished in MyChart")}${step("now","Take Elevator B to Floor 2","Elevators are past the information desk")}${step("next","Turn right to Suite 200","Show your ID at the front desk")}</ol>
     <div class="row-btns pad-x"><button class="btn btn-primary btn-sm" data-action="geo-nav" data-room="${a.room}">${ic("directions",20)}<span>Start 3D directions</span></button>
       <button class="btn btn-secondary btn-sm" data-action="appt" data-id="${a.id}">Visit details</button></div>
@@ -1793,7 +1823,7 @@ function visitPlan(){const a=APPTS[0],r=ROOMS[a.room],p=PBY[a.prov];
 function viewHomeMe(){
   const mods=visibleModules().filter(m=>m.id!=="mychart");
   const rest=mods.map((m,i)=>`<section class="mod rise" style="--i:${i+2}" aria-labelledby="h-${m.id}">${m.id==="tiles"?tilesMe():M[m.id]()}</section>`).join("");
-  if(wfCtx()==="facility")return `<div class="ptr" id="ptr" aria-hidden="true"></div><div class="v-inner geo-home"><div class="top">${renderAlerts()}${geoHero()}</div>
+  if(wfCtx()==="facility")return `<div class="ptr" id="ptr" aria-hidden="true"></div><div class="v-inner geo-home"><div class="top">${renderAlerts()}${geoHero({visit:APPTS[0]})}</div>
     ${visitPlan()}${nearLists()}${heroMe(true)}${rest}</div>`;
   return `<div class="ptr" id="ptr" aria-hidden="true"></div><div class="v-inner"><div class="top">${renderAlerts()}${heroMe(false)}</div>
     ${nextVisitCard()}${forYou()}${rest}</div>`;
@@ -1832,14 +1862,16 @@ function viewAccount(){const p=PBY[ME.pcp];
      <button class="btn btn-ghost btn-sm" data-action="sign-out">${ic("logout",20)}<span>Sign out</span></button></div>
    <p class="fine">Your details come from MyChart and update there. This prototype uses a sample patient.</p></div>`}
 /* MyChart tab when signed in: visits from MyChart and shortcuts into MyChart */
+/* Signed in: MyChart's own (third-party) screens take over after login, so this app only hands off to them */
 function viewMyChartHub(){
   return `<div class="res-body" style="gap:var(--sp-24)">
-   <button class="card me-who press" data-action="push" data-v="account">${meAvatar(40)}<span class="rt"><b>${ME.first} ${ME.last}</b><span>Signed in to MyChart · Profile</span></span>${ic("chevron_right",20)}</button>
-   <section class="grp" aria-labelledby="mh-v"><h2 class="sec-h" id="mh-v">Upcoming visits</h2><div class="card list">
-     ${APPTS.map(a=>`<button class="row" data-action="appt" data-id="${a.id}"><span class="me-date sm"><b>${a.day||a.date.split(",")[0]}</b><span>${a.time}</span></span><span class="rt"><b>${a.type}</b><span>${a.kind==="video"?"Video visit":esc(LOCS[a.loc].n)}</span></span>${ic("chevron_right",20)}</button>`).join("")}</div></section>
-   <section class="grp" aria-labelledby="mh-m"><h2 class="sec-h" id="mh-m">In MyChart</h2><div class="card list">
-     ${[["chat","Messages"],["labs","Test results"],["medication","Medications"],["credit_card","Billing"],["calendar_month","Visit history"],["health_and_safety","Health summary"]].map(([g,l])=>`<button class="row" data-action="toast" data-kind="out" data-msg="Opens MyChart: ${l}">${well(g)}<span class="rt"><b>${l}</b>${MC_BADGE[l]?`<span>${MC_BADGE[l]}</span>`:""}</span>${MC_BADGE[l]&&MC_BADGE[l].includes("new")?`<span class="new-pill">${MC_BADGE[l].split(" ")[0]}</span>`:ic("open_in_new",20)}</button>`).join("")}</div></section>
-   <p class="fine">Visits, messages, results, and billing come from MyChart. Sample data.</p></div>`}
+   <p class="mc-lead">You’re signed in to MyChart.</p>
+   <div class="mc-card on-blue mc-hand" aria-labelledby="mc-h"><span class="mc-orb" aria-hidden="true"></span>
+     <h2 id="mc-h">Continue in MyChart</h2>
+     <p>Visits, messages, test results, medications, and billing open in MyChart’s own screens.</p>
+     <button class="mc-b mc-solid" data-action="toast" data-kind="out" data-msg="Opens MyChart’s own screens (third-party)">${ic("open_in_new",20)}<span>Open MyChart</span></button></div>
+   <button class="card me-who press" data-action="push" data-v="account">${meAvatar(40)}<span class="rt"><b>${ME.first} ${ME.last}</b><span>Signed in · Profile and sign out</span></span>${ic("chevron_right",20)}</button>
+   <p class="fine">MyChart is run by Epic; this app can’t change its screens. Your next visit also shows on Home.</p></div>`}
 function signIn(){S.compSeen=false;S.auth=true;Object.keys(S.stacks).forEach(k=>S.stacks[k].splice(1));renderTabbar()}
 function signOut(){S.auth=false;Object.keys(S.stacks).forEach(k=>S.stacks[k].splice(1));renderTabbar();syncControls()}
 let sysCb=null;
@@ -2027,11 +2059,19 @@ M.featured=()=>`<div class="mod-head"><h2 class="sec-h" id="h-featured">MedBlog<
     return `<li class="mb-item"><button class="card mb-card press" data-action="article" data-i="${bi}">
       <span class="mb-art ${t}" aria-hidden="true"><i class="r1"></i><i class="r2"></i><span class="mb-ic">${icf(g)}</span><span class="mb-read">${ic("schedule",16)}${b.m.replace(" read","")}</span></span>
       <span class="mb-txt"><span class="mb-cat">${esc(b.cat)}</span><span class="mb-t">${esc(b.t)}</span><span class="mb-d">${b.d}</span></span></button></li>`}).join("")}</ul>`;
-M.campaign=()=>`<div class="campaign cp"><span class="cp-glow" aria-hidden="true"></span><span class="cp-glass" aria-hidden="true"></span><span class="cp-sheen" aria-hidden="true"></span>
-  <span class="cp-badge" aria-hidden="true"><i class="cp-ring"></i><span class="cp-core">${ic("syringe",24,"cp-ic")}</span></span>
-  <span class="eyebrow">Flu season</span><h2 id="h-campaign">Flu shots are here</h2>
-  <p>Walk-in flu shot clinics are open weekdays, 8 a.m. to 5 p.m., through Dec.&nbsp;18.</p>
-  <button class="btn btn-white press cp-cta" data-action="run" data-q="Primary care"><span>Find a flu shot clinic</span>${ic("arrow_forward",20)}</button></div>`;
+/* Campaigns: several at once, as a swipeable row of banners with page dots (sample content) */
+const CAMPAIGNS=[
+ {tone:"blue",ic:"syringe",eb:"Flu season",t:"Flu shots are here",p:"Walk-in flu shot clinics are open weekdays, 8 a.m. to 5 p.m., through Dec.&nbsp;18.",cta:"Find a flu shot clinic",act:`data-action="run" data-q="Primary care"`},
+ {tone:"purple",ic:"monitor_heart",eb:"Heart health",t:"Free blood pressure checks",p:"Stop by a UTSW pharmacy on Saturdays in December, 9&nbsp;a.m. to noon. No appointment needed.",cta:"See locations",act:`data-action="push" data-v="locations"`},
+ {tone:"teal",ic:"health_and_safety",eb:"Screenings",t:"Mammograms, now on Saturdays",p:"Book a screening mammogram at Lakeview or Richardson. Most plans cover one a year.",cta:"Schedule in MyChart",act:`data-action="toast" data-kind="out" data-msg="Opens screening scheduling in MyChart"`}
+];
+M.campaign=()=>`<h2 class="sr-only" id="h-campaign">Campaigns</h2>
+  <ul class="h-scroll cp-track" id="cp-track" aria-label="Campaigns, ${CAMPAIGNS.length} items, swipe for more">${CAMPAIGNS.map((c,i)=>`<li class="cp-slide" aria-label="${i+1} of ${CAMPAIGNS.length}"><div class="campaign cp cp-${c.tone}"><span class="cp-glow" aria-hidden="true"></span><span class="cp-glass" aria-hidden="true"></span><span class="cp-sheen" aria-hidden="true"></span>
+  <span class="cp-badge" aria-hidden="true"><i class="cp-ring"></i><span class="cp-core">${ic(c.ic,24,"cp-ic")}</span></span>
+  <span class="eyebrow">${c.eb}</span><h3>${c.t}</h3>
+  <p>${c.p}</p>
+  <button class="btn btn-white press cp-cta" ${c.act}><span>${c.cta}</span>${ic("arrow_forward",20)}</button></div></li>`).join("")}</ul>
+  <div class="dots cp-dots" aria-hidden="true">${CAMPAIGNS.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`;
 M.resources=()=>`<div class="mod-head"><h2 class="sec-h" id="h-resources">Services and resources</h2></div>
   <div class="h-scroll svc-row">${RESOURCES.map(([g,c,t,d,msg],i)=>`<button class="card svc press" data-action="toast" data-kind="go" data-msg="${msg}">
     <span class="svc-art a${i%3}" aria-hidden="true"><i class="s1"></i><i class="s2"></i>${ic(g,24,"svc-ic")}</span>
@@ -2248,7 +2288,7 @@ function viewSaved(){
 function locFavBtn(l){const on=isLocSaved(l.id);
   return `<button class="icon-btn fav-loc" data-action="fav-loc" data-id="${l.id}" aria-pressed="${on}" aria-label="${on?`Remove ${esc(l.n)} from saved`:`Save ${esc(l.n)}`}">${on?heart(24):ic("favorite")}</button>`}
 function locRow(l,act){const d=locDist(l);
-  return `<div class="row-wrap" data-loc="${l.id}"><button class="row" ${act||`data-action="push" data-v="wayfinding" data-to="${l.id}"`}>${well(/Hospital/.test(l.n)?"local_hospital":"location_on")}<span class="rt"><b>${esc(l.n)}</b><span>${esc(l.a)}${d!=null?` · ${fmtMi(d)}`:""}</span></span></button>${locFavBtn(l)}</div>`}
+  return `<div class="row-wrap" data-loc="${l.id}"><button class="row" ${act||`data-action="push" data-v="wayfinding" data-to="${l.id}"`}>${well(locGlyph(l))}<span class="rt"><b>${esc(l.n)}</b><span>${esc(l.a)}${d!=null?` · ${fmtMi(d)}`:""}</span></span></button>${locFavBtn(l)}</div>`}
 /* Wayfinding: an in-app page (push), reached from the Wayfinding quick link, the contextual card on Home, Locations, saved locations, and the menu.
    Works for any visitor: no appointment or MyChart account needed. Indoor routes hand off to the wayfinding clinician (simulated). */
 const WF_DEST=[["local_parking","Parking"],["door_front","Main entrance"],["local_pharmacy","Pharmacy"],["restaurant","Cafeteria"],["wc","Restrooms"],["elevator","Elevators"]];
@@ -2293,9 +2333,13 @@ function viewWayfinding(){
 const roomGlyph=id=>({"lv2-lab":"science","lv1-img":"medical_information","lv7-heart":"cardiology","lv2-pc":"stethoscope"}[id]||"accessibility_new");
 /* Where are you going? – every room, by floor, in a sheet; each starts directions in the app */
 function openWhere(){openSheet("where","Where are you going?",`<div class="stack">${GEO.plans.map(pl=>`<h3 class="lbl-h">Floor ${PLAN_META[pl].floor}</h3><div class="card list">${roomsOn(pl).filter(r=>r.kind!=="other"&&r.kind!=="core").map(r=>`<button class="row" data-action="geo-nav" data-room="${r.id}">${well(r.ic||roomGlyph(r.id))}<span class="rt"><b>${r.name}${r.suite?`, Suite ${r.suite}`:""}</b><span>${whereL(r)}</span></span>${ic("directions",20)}</button>`).join("")}</div>`).join("")}</div>`,null,true)}
+/* Locations: three tabs by kind of place */
+const LOC_TABS=[["c","Clinics"],["b","Buildings"],["h","Hospitals"]];
+const locGlyph=l=>l.t==="h"?"local_hospital":l.t==="b"?"apartment":"location_on";
 function viewLocations(){
-  const ls=Object.values(LOCS).sort((a,b)=>(locDist(a)??0)-(locDist(b)??0));
-  return `<div class="res-body"><p class="fine" style="margin:0">Tap a location for directions. Tap the heart to keep it in Favorites.</p>
+  const k=S.locSeg||"c",all=Object.values(LOCS),ls=all.filter(l=>l.t===k).sort((a,b)=>(locDist(a)??0)-(locDist(b)??0));
+  return `<div class="res-body"><div class="segm loc-seg" role="radiogroup" aria-label="Kind of location">${LOC_TABS.map(([v,l])=>`<label><input type="radio" name="locseg" value="${v}" ${k===v?"checked":""}><span>${l} <b class="seg-n">${all.filter(x=>x.t===v).length}</b></span></label>`).join("")}</div>
+   <p class="fine" style="margin:0">Tap a location for directions. Tap the heart to keep it in Favorites.</p>
    <div class="card list">${ls.map(l=>locRow(l)).join("")}</div>
    <p class="fine">Sample locations. Location search by specialty and type is outside this prototype.</p></div>`;
 }
@@ -2475,11 +2519,14 @@ function whyFocus(){
     <div class="row-btns">${goBtn("lv1-pharm")}${placeBtn("lv1-pharm","Items and services")}</div></div>`;
   return `<div class="notice warn"><span class="lead">${ic("warning",20)}</span><span class="nb"><b>If this is an emergency, call 911.</b><span>Or go to the Emergency Department. For other care today, see the doctors open today below – open times are for information.</span></span></div>`;
 }
+function visitHead(a){const r=ROOMS[a.room],p=PBY[a.prov],l=LOCS[GEO.fac];
+  return `<div class="gh-visit"><span class="gv-here"><i class="gh-live" aria-hidden="true"></i><span class="eyebrow">You’re here</span></span><h2 id="h-geo">${esc(l.n)}</h2>
+    <div class="gv-visit"><b>${a.time} · ${a.dept}, Suite ${r.suite}</b><span>Floor ${r.floor} · ${esc(name(p))} · ${walkMin(r)} min walk</span></div></div>`}
 function geoHero(o={}){const f=S.geoFloor||1,l=o.loc||LOCS[GEO.fac],eb=o.eyebrow||"You’re here",here=!o.loc||o.loc.id===GEO.fac&&wfCtx()==="facility";
   return `<section class="geo-hero" aria-labelledby="h-geo"><div class="m3-box" id="geo-m3"><div class="m3-host" role="img" aria-label="Interactive 3D sample map of ${esc(l.n)}, Floor ${f}${f===1?", with where you are":""}. Drag sideways to turn it."></div></div>
-    <div class="gh-top"><span class="gh-chip"><i class="gh-live" aria-hidden="true"></i><span><span class="eyebrow">${eb}</span><h2 id="h-geo">${esc(l.n)}</h2></span></span></div>
+    <div class="gh-top${o.visit?" gh-top-v":""}">${o.visit?visitHead(o.visit):`<span class="gh-chip"><i class="gh-live" aria-hidden="true"></i><span><span class="eyebrow">${eb}</span><h2 id="h-geo">${esc(l.n)}</h2></span></span>`}</div>
     <div class="gh-side" role="group" aria-label="Floor">${[7,2,1].map(n=>`<button class="gh-fl" data-action="geo-floor" data-f="${n}" aria-pressed="${f===n}" aria-label="Floor ${n}${n===1?", you are here":""}">${n}${n===1&&here?'<i aria-hidden="true"></i>':""}</button>`).join("")}</div>
-    <div class="gh-foot"><span class="tag-s">Sample 3D map · Floor ${f}</span>${o.btn!==undefined?o.btn:`<button class="btn btn-primary btn-sm" data-action="push" data-v="wayfinding" data-to="${GEO.fac}">${ic("directions",20)}<span>Get directions</span></button>`}</div></section>`}
+    <div class="gh-foot"><span class="tag-s">Sample 3D map · Floor ${f}</span>${o.visit?`<button class="btn btn-primary btn-sm" data-action="geo-nav" data-room="${o.visit.room}">${ic("directions",20)}<span>Start 3D directions</span></button>`:o.btn!==undefined?o.btn:`<button class="btn btn-primary btn-sm" data-action="push" data-v="wayfinding" data-to="${GEO.fac}">${ic("directions",20)}<span>Get directions</span></button>`}</div></section>`}
 function nearLists(){
   const R=ROOMS,docs=PROV.filter(p=>p.locs.includes(GEO.fac)).concat(PROV).filter((p,i,a)=>a.indexOf(p)===i).slice(0,3);
   const care=CARE_HERE.map(id=>R[id]).sort((a,b)=>walkMin(a)-walkMin(b));
@@ -2574,7 +2621,7 @@ function geoMount(){const t=top();
   const fl=S.geoFloor||1,plan="lv"+fl,dest=S.why==="pharm"?ROOMS["lv1-pharm"]:null;
   const box=h.parentElement,side=$(".gh-side",view),hTop=$(".gh-top",view),hFoot=$(".gh-foot",view);
   const r=el=>[el.offsetLeft-6,el.offsetTop-6,el.offsetLeft+el.offsetWidth+6,el.offsetTop+el.offsetHeight+6];
-  const ins=hTop?{top:24,bottom:box.clientHeight-hFoot.offsetTop+8,avoid:[r(hTop.firstElementChild),r(side)]}:{top:8,bottom:8};
+  const ins=hTop?{top:hTop.classList.contains("gh-top-v")?hTop.offsetTop+hTop.offsetHeight-box.offsetTop+8:24,bottom:box.clientHeight-hFoot.offsetTop+8,avoid:[r(hTop.firstElementChild),r(side)]}:{top:8,bottom:8};
   M3.mount(h,{plan,routes:dest?[[[GEO.you,[dest.cx,100]]]]:[],you:fl===1&&wfCtx()==="facility"?GEO.you:null,head:dest?[dest.cx,100]:null,flag:dest?[dest.cx,100]:null,dest:dest&&dest.id,mode:"overview",labelsTab:true},{...ins,animate:true})}
 function wayMapHTML(){const f=S.geoFloor||1;
   return `<section class="grp" aria-labelledby="wf-3d"><div class="grp-h"><h2 class="lbl-h" id="wf-3d">Inside · 3D map</h2><span class="sug-type">Sample</span></div>
@@ -2598,7 +2645,7 @@ const M3 = (() => {
   const slow = () => navigator.webdriver;   // automated tests: fewer frames
 
   const PAL = {
-    light: { ground: '#DCE4EC', grid: '#C5D2DE', slab: '#E6ECF2', corr: '#FFFFFF', room: '#EEF3F8', dept: '#E2ECF6', destFloor: '#BFD8EE', wall: '#FFFFFF', wallTop: '#9CB0C4', outer: '#F7F9FB', outerTop: '#7F95AB', door: '#C8B29A', glass: '#9ACAE8', furn: '#D5DEE7', seat: '#7BAFD4', metal: '#B7C3CF', lawn: '#CFE1C3', road: '#B6C2CE', line: '#FFFFFF', walkway: '#E9EEF2', tree: '#79B064', trunk: '#8A6E54', facade: '#EEF2F6', win: '#6F9CC4', roof: '#D4DCE4', garage: '#E3E8ED', car: ['#004278', '#E87722', '#8246AF', '#43B02A', '#7B6469', '#CBA052'], route: '#004278', glow: '#00A9E0', you: '#0A84D6', pin: '#E0004D', fog: '#DCE4EC', sky: '#F4F7FA', label: '#333333' },
+    light: { ground: '#CBD6E1', grid: '#B3C3D3', slab: '#A9BACB', corr: '#E2E9F0', room: '#BCCAD8', dept: '#AFC6DD', destFloor: '#9CC2E6', wall: '#A3B7CB', wallTop: '#5C7894', outer: '#9DB2C7', outerTop: '#3F5C79', door: '#C8B29A', glass: '#9ACAE8', furn: '#AEBDCC', seat: '#4F8DC2', metal: '#97A7B8', lawn: '#CFE1C3', road: '#B6C2CE', line: '#FFFFFF', walkway: '#E9EEF2', tree: '#79B064', trunk: '#8A6E54', facade: '#EEF2F6', win: '#6F9CC4', roof: '#D4DCE4', garage: '#E3E8ED', car: ['#004278', '#E87722', '#8246AF', '#43B02A', '#7B6469', '#CBA052'], route: '#004278', glow: '#00A9E0', you: '#0A84D6', pin: '#E0004D', fog: '#CBD6E1', sky: '#E3EAF1', label: '#333333' },
     dark: { ground: '#0B141D', grid: '#18293B', slab: '#132131', corr: '#1C2E40', room: '#172738', dept: '#1A3249', destFloor: '#24537C', wall: '#2B425A', wallTop: '#5F7C99', outer: '#30475F', outerTop: '#7D97B0', door: '#7A6754', glass: '#3F7BA6', furn: '#30465C', seat: '#3E7CAF', metal: '#5B6F82', lawn: '#15281C', road: '#26384A', line: '#8094A8', walkway: '#2A3D51', tree: '#2F6340', trunk: '#5A4636', facade: '#26394D', win: '#4C88BC', roof: '#2A3E53', garage: '#24364A', car: ['#8CC0EA', '#E87722', '#B07DDB', '#5CC23F', '#9C8489', '#CBA052'], route: '#4FA8EE', glow: '#00A9E0', you: '#3AB4F2', pin: '#FF4D7D', fog: '#0B141D', sky: '#0B141D', label: '#E6EDF3' }
   };
 
@@ -2617,8 +2664,8 @@ const M3 = (() => {
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(cam.fov, 1, 1, 4000);
-      const hemi = new THREE.HemisphereLight('#FFFFFF', '#A9B9C9', 0.85); scene.add(hemi);
-      const sun = new THREE.DirectionalLight('#FFFFFF', 0.75); sun.position.set(-160, 320, 140); sun.castShadow = true;
+      const hemi = new THREE.HemisphereLight('#FFFFFF', '#A9B9C9', 0.85); scene.add(hemi); scene.userData.hemi = hemi;
+      const sun = new THREE.DirectionalLight('#FFFFFF', 0.75); scene.userData.sun = sun; sun.position.set(-160, 320, 140); sun.castShadow = true;
       sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 200, bottom: -200, near: 10, far: 900 }); sun.shadow.bias = -0.0008;
       scene.add(sun); scene.add(sun.target);
       labelsEl = document.createElement('div'); labelsEl.className = 'm3-labels';
@@ -2633,6 +2680,8 @@ const M3 = (() => {
     const dark = screen.classList.contains('dark'), k = dark ? 'dark' : 'light';
     if (k !== palKey) { palKey = k; pal = PAL[k]; Object.keys(groups).forEach(key => { disposeTree(groups[key]); delete groups[key]; }); cur = { key: null, plan: null, group: null }; }
     scene.background = new THREE.Color(pal.sky);
+    // light mode: softer light so pale floors and walls keep their contrast (dark mode unchanged)
+    scene.userData.hemi.intensity = k === 'light' ? 0.62 : 0.85; scene.userData.sun.intensity = k === 'light' ? 0.6 : 0.75;
     scene.fog = new THREE.Fog(pal.fog, 520, 1500);
     return pal;
   }
@@ -3083,6 +3132,7 @@ window.__m3=()=>{if(M3.ok()){const v=top().v;if(v==="home"||v==="wayfinding"||v=
 function render(anim,opts={}){
   const t=top();
   screenTransition(anim,opts,()=>{
+    $("#screen").classList.toggle("no-tabs",t.v==="nav3d");
     renderAppbar();
     view.setAttribute("aria-label",t.v==="home"?"Home":TITLES[t.v]);
     view.innerHTML=t.v==="home"?viewHome():t.v==="find"?viewFind():t.v==="results"?viewResults():t.v==="profile"?viewProfile(t.id):t.v==="saved"?viewSaved():t.v==="wayfinding"?viewWayfinding():t.v==="locations"?viewLocations():t.v==="medblog"?viewMedblog():t.v==="inbox"?viewInbox():t.v==="mychart"?(S.auth?viewMyChartHub():viewMyChart()):t.v==="place"?viewPlace(t.room):t.v==="nav3d"?viewNav3d():t.v==="account"?viewAccount():t.v==="article"?viewArticle(t.i):t.v==="appt"?viewAppt(t.id):viewMenu();
@@ -3523,7 +3573,9 @@ $$(".seg").forEach(g=>g.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const k=g.dataset.ctl,v=b.dataset.v;
   if(k==="auth"){if(v==="in")signIn();else signOut();Object.keys(S.stacks).forEach(t=>S.stacks[t].splice(1));render("fade",{scroll:0});sayPolite(v==="in"?"Signed in as Alex Rivera":"Guest")}
   else if(k==="alerts"){S.alerts=+v;S.dismissed.clear();if(top().v==="home")rerenderKeep();const l=activeAlerts();if(l.length)sayAssert(`${l[0].label} alert: ${l[0].title}`)}
-  else if(k==="wf"){S.wf=v;S.compSeen=false;if(v==="facility"&&S.perm!=="granted"){S.perm="granted";S.osAnswer="granted"}const t=top().v;if(t==="home"||t==="wayfinding")rerenderKeep();
+  else if(k==="wf"){S.wf=v;S.compSeen=false;if(v==="facility"&&S.perm!=="granted"){S.perm="granted";S.osAnswer="granted"}const t=top().v;
+    /* Arriving at a facility from any tab or screen: go to Home, where the 3D companion opens */
+    if(v==="facility"&&S.comp&&!(S.tab==="home"&&t==="home"))switchTab("home",true);else if(t==="home"||t==="wayfinding")rerenderKeep();
     if(v!=="none")sayPolite(v==="facility"?"Showing: at a UTSW facility":"Showing: upcoming visit")}
   else if(k==="theme")setTheme(v);else if(k==="fw")S.fw=+v;else if(k==="ts")S.ts=+v;else if(k==="rm")setMotion(v==="1");
   else if(k==="perm"){S.perm=v;S.osAnswer=v==="denied"?"denied":null;if(v!=="granted"&&S.loc&&S.loc.kind==="gps")S.loc=null;rerenderAfterLoc()}
@@ -3749,6 +3801,7 @@ function onScroll(){
 view.addEventListener("scroll",onScroll,{passive:true});
 function carouselScale(){}
 document.addEventListener("scroll",e=>{if(e.target&&e.target.id==="car-scroll")requestAnimationFrame(()=>carouselScale(e.target))},true);
+document.addEventListener("scroll",e=>{if(!e.target||e.target.id!=="cp-track")return;const tr=e.target;requestAnimationFrame(()=>{const k=slideIndex(tr);$$(".cp-dots i",tr.parentElement).forEach((d,i)=>d.classList.toggle("on",i===k))})},true);
 
 /* Results count runs up to its value */
 function tick(root){
@@ -3931,6 +3984,8 @@ $("#drawer-body").addEventListener("change",e=>{if(e.target.name==="theme")setTh
     S.compSeen=false;
     if(wfCtx()==="facility"){closeDrawer(true);setTimeout(()=>{if(top().v!=="home")switchTab("home",true);else openCompanion()},rm()?0:480)}
     else toast("3D companion is on. It opens when you arrive at a UTSW facility.")}});
+view.addEventListener("change",e=>{if(e.target.name!=="locseg")return;S.locSeg=e.target.value;rerenderKeep(true);$(`#view input[name="locseg"][value="${S.locSeg}"]`)?.focus();
+  const n=Object.values(LOCS).filter(l=>l.t===S.locSeg).length;sayPolite(`${LOC_TABS.find(x=>x[0]===S.locSeg)[1]}, ${n}`)});
 view.addEventListener("change",e=>{if(e.target.name!=="favseg")return;S.favSeg=e.target.value;rerenderKeep(true);$(`#view input[name="favseg"][value="${S.favSeg}"]`)?.focus();
   sayPolite(S.favSeg==="locations"?`Saved locations, ${S.savedLocs.length}`:`Saved clinicians, ${S.saved.length}`)});
 $("#search-back").innerHTML=ico("arrow_back");syncSearchFilters();
